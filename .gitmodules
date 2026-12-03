@@ -1,3 +1,3 @@
 [submodule "spe_model/sw-kernel-lib"]
-	path = spe_model/sw-kernel-lib
+	path = third_party/sw-kernel-lib
 	url = https://gitlab.com/leonhard-x64-xrt-v2/libraries/sw-kernel-lib.git
