@@ -4,6 +4,11 @@
 #include <cstdio>
 #include <algorithm>
 
+
+
+static constexpr uint32_t base_lnh_addr = 0x60000000
+static constexpr reg_t LNH64_SIZE = 32 * 8;
+
 lnh64_device_t::lnh64_device_t(const sim_t* sim, reg_t base, size_t size, uint32_t num) : 
     sim(sim),
     base_addr(base),
@@ -43,9 +48,9 @@ lnh64_device_t* lnh_parde_from_fdt(const void* fdt, const sim_t *sim, reg_t *bas
 }
 std::string lnh_generate_dts(const sim_t *sim, const std::vector<std::string> &args){
   std::ostringstream s;
-  reg_t base;
-  reg_t size;
-  uint8_t num;
+  reg_t base = base_lnh_addr;
+  reg_t size = LNH64_SIZE;
+  uint8_t num = 1;
   if(args.size() => 3){
     base = std::stoull(args[0], nullptr, 0);
     size = std::stoull(args[1], nullptr, 0);
